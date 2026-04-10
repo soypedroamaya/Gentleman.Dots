@@ -20,18 +20,54 @@
   ];
 
   # ─── Homebrew (declarative) ───
-  # Manages GUI apps (.app) that can't be installed via Nix on macOS
+  # Manages GUI apps and CLI tools not available/practical via Nix on macOS
   homebrew = {
     enable = true;
     onActivation = {
       autoUpdate = true;
       upgrade = true;
-      cleanup = "uninstall"; # Remove formulae/casks not listed here
+      cleanup = "uninstall";
     };
+
+    taps = [
+      "leoafarias/fvm"
+      "supabase/tap"
+    ];
+
+    brews = [
+      "leoafarias/fvm/fvm"
+      "supabase/tap/supabase"
+    ];
+
     casks = [
+      # ─── Terminals ───
       "ghostty"
       "wezterm"
+
+      # ─── Development ───
+      "bruno"
+      "cursor"
+      "datagrip"
+      "docker-desktop"
+      "tableau"
+
+      # ─── Productivity ───
+      "google-chrome"
+      "notion"
+      "notion-calendar"
+      "microsoft-excel"
       "raycast"
+      "whatsapp"
+
+      # ─── System utilities ───
+      "battery"
+      "only-switch"
+      "onyx"
+      "pearcleaner"
+      "pomatez"
+      "stats"
+      "tailscale-app"
+      "viz"
     ];
   };
 
