@@ -40,7 +40,8 @@
       if [ -f "$CLAUDE_DST/settings.json" ]; then
         # Merge: keep existing plugins, override permissions/outputStyle/statusLine
         ${pkgs.jq}/bin/jq -s '.[0] * .[1]' "$CLAUDE_DST/settings.json" "$CLAUDE_SRC/settings.json" > "$CLAUDE_DST/settings.json.tmp"
-        mv "$CLAUDE_DST/settings.json.tmp" "$CLAUDE_DST/settings.json"
+        chmod u+w "$CLAUDE_DST/settings.json" 2>/dev/null || true
+        mv -f "$CLAUDE_DST/settings.json.tmp" "$CLAUDE_DST/settings.json"
         echo "⚙️ Merged settings.json"
       else
         cp -f "$CLAUDE_SRC/settings.json" "$CLAUDE_DST/"
@@ -79,7 +80,8 @@
           "engram":{"type":"stdio","command":"engram","args":["mcp"]},
           "notion":{"type":"http","url":"https://mcp.notion.com/mcp"}
         }' '.mcpServers = (.mcpServers // {}) + $servers' "$CLAUDE_JSON" > "$CLAUDE_JSON.tmp"
-        mv "$CLAUDE_JSON.tmp" "$CLAUDE_JSON"
+        chmod u+w "$CLAUDE_JSON" 2>/dev/null || true
+        mv -f "$CLAUDE_JSON.tmp" "$CLAUDE_JSON"
         echo "📡 Merged MCP servers (context7, engram, notion) into ~/.claude.json"
       else
         # Create new ~/.claude.json with all MCP servers
